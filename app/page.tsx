@@ -28,7 +28,7 @@ export default function StartScreen() {
       </header>
 
       {/* Hero — single centered value + one action */}
-      <main className="flex flex-1 flex-col items-center justify-center px-base pb-xxl">
+      <main className="flex flex-1 flex-col items-center justify-center px-base pb-[18vh]">
         <div className="flex w-full max-w-[34rem] flex-col items-center text-center">
           <FolderTree
             className="text-ink"
