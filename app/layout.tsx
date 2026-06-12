@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AgentationDev from "./agentation-dev";
 
 export const metadata: Metadata = {
   title: "Protree — 내 폴더 속 HTML 버전들을, 트리로.",
@@ -14,7 +15,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className="h-full">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {process.env.NODE_ENV === "development" && <AgentationDev />}
+      </body>
     </html>
   );
 }
