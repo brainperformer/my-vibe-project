@@ -1,63 +1,74 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Folder, FolderTree, Loader2, Lock } from "lucide-react";
+
+export default function StartScreen() {
+  const router = useRouter();
+  const [connecting, setConnecting] = useState(false);
+
+  // Mockup: real folder picking (File System Access API) is out of scope.
+  // We mimic the OS-dialog → short transition → list view (S002) flow.
+  function handleConnect() {
+    if (connecting) return;
+    setConnecting(true);
+    window.setTimeout(() => {
+      router.push("/list");
+    }, 900);
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex min-h-full flex-1 flex-col">
+      {/* Header — folder not connected yet, so wordmark only (no path / toggle) */}
+      <header className="flex items-center px-base py-lg sm:px-xl">
+        <span className="text-[20px] font-bold tracking-tight text-ink">
+          Protree
+        </span>
+      </header>
+
+      {/* Hero — single centered value + one action */}
+      <main className="flex flex-1 flex-col items-center justify-center px-base pb-xxl">
+        <div className="flex w-full max-w-[34rem] flex-col items-center text-center">
+          <FolderTree
+            className="text-ink"
+            size={48}
+            strokeWidth={1.5}
+            aria-hidden
+          />
+
+          <h1 className="mt-lg text-display font-bold text-ink-strong">
+            Protree
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-md text-body text-ink">
+            내 폴더 속 HTML 버전들을, 트리로.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <button
+            type="button"
+            onClick={handleConnect}
+            disabled={connecting}
+            aria-busy={connecting}
+            className="mt-xl inline-flex h-12 items-center justify-center gap-sm rounded-ghost bg-ink px-lg text-body font-medium text-on-ink transition-colors hover:bg-ink-strong disabled:cursor-default disabled:bg-muted"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {connecting ? (
+              <>
+                <Loader2 size={18} strokeWidth={2} className="animate-spin" />
+                폴더를 살펴보는 중이에요
+              </>
+            ) : (
+              <>
+                <Folder size={18} strokeWidth={2} />
+                폴더 연결하기
+              </>
+            )}
+          </button>
+
+          <p className="mt-lg inline-flex items-center gap-xs text-chip text-muted">
+            <Lock size={16} strokeWidth={1.5} aria-hidden />
+            로컬에서 바로 — 업로드·로그인 없음
+          </p>
         </div>
       </main>
     </div>
